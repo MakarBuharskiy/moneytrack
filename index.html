@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoneyTrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="auth" class="auth" hidden>
+  <div class="art">
+    <div style="font-weight:800;font-size:22px">MoneyTrack</div>
+    <svg viewBox="0 0 440 260" aria-hidden="true">
+      <path d="M10 210 H120 L170 160 H300 L350 110 H430" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 120 H90 L140 170 H260" fill="none" stroke="#ffb400" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+      <path d="M200 40 V110 L250 160 H300" fill="none" stroke="#e6261f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#0a5cff" stroke="#fff" stroke-width="6"><circle cx="120" cy="210" r="13"/><circle cx="170" cy="160" r="13"/><circle cx="300" cy="160" r="13"/><circle cx="350" cy="110" r="13"/><circle cx="90" cy="120" r="13"/><circle cx="200" cy="40" r="13"/></g>
+    </svg>
+    <div><h1 style="color:#fff">Все траты на одной схеме</h1><p style="opacity:.85;max-width:34ch;margin:10px 0 0">Карты, наличные и выписки — в одном месте, с категориями и отчётом за месяц.</p></div>
+  </div>
+  <div class="form">
+    <form id="authForm" novalidate>
+      <h2 id="authTitle">Вход</h2>
+      <label for="aLogin">Логин</label><input id="aLogin" autocomplete="username" required>
+      <label for="aPass">Пароль</label><input id="aPass" type="password" autocomplete="current-password" required>
+      <div id="aRepWrap" hidden><label for="aRep">Повторите пароль</label><input id="aRep" type="password" autocomplete="new-password"></div>
+      <p class="err" id="aErr"></p>
+      <button class="btn pri" style="width:100%" id="aSubmit">Войти</button>
+      <p style="text-align:center;margin:14px 0 0"><button type="button" class="btn" id="aSwitch" style="border:0">Регистрация</button></p>
+      <div class="demo">Тестовый вход с заполненными данными: логин <b>demo</b>, пароль <b>demo123</b></div>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="app" hidden>
+  <nav class="nav" id="nav">
+    <div class="logo">MoneyTrack</div>
+    <button data-v="home"><i></i>Главная</button>
+    <button data-v="list"><i></i>Траты</button>
+    <button data-v="import"><i></i>Импорт</button>
+    <button data-v="reports"><i></i>Отчёты</button>
+    <button data-v="cats"><i></i>Категории</button>
+    <div class="who"><div id="whoName" style="font-weight:600"></div><button class="btn sm" id="logout" style="margin-top:8px">Выйти</button></div>
+  </nav>
+  <main id="main"></main>
+</div>
+
+<div id="modal" class="modal" hidden><div class="box" id="mbox"></div></div>
+<div id="toast" class="toast" hidden></div>
+<p id="noStore" hidden style="position:fixed;top:0;left:0;right:0;margin:0;padding:8px;background:var(--amber);color:#000;text-align:center;font-size:14px;z-index:30">Браузер не даёт сохранять данные: всё пропадёт после закрытия страницы.</p>
+
+<!-- скрипты подключаются по порядку: сначала справочники и хранилище, в конце main.js запускает приложение -->
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/categorizer.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/transactions.js"></script>
+<script src="js/importer.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/categories.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
